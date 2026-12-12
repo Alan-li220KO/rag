@@ -1,0 +1,272 @@
+[
+  {
+    "id": "q_001",
+    "question": "分组交换网中的结点交换机根据什么信息把分组转发到下一个结点交换机？",
+    "ground_truth_answer": "根据收到的分组首部中的地址信息，把分组转发到下一个结点交换机。",
+    "context_quote": {
+      "source": "chapter1.pdf",
+      "exact_text": "分组交换网中的结点交换机根据收到的分组首部中的地址信息，把分组转发到下一个结点交换机。"
+    }
+  },
+  {
+    "id": "q_002",
+    "question": "计算机网络的体系结构与实现有什么区别？",
+    "ground_truth_answer": "体系结构是抽象的，是计算机网络的各层及其协议的集合；实现则是具体的，是真正在运行的计算机硬件和软件。",
+    "context_quote": {
+      "source": "chapter1.pdf",
+      "exact_text": "体系结构是抽象的，而实现则是具体的，是真正在运行的计算机硬件和软件。"
+    }
+  },
+  {
+    "id": "q_003",
+    "question": "判断一个计算机网络协议是否正确，应当怎样检查？",
+    "ground_truth_answer": "不能光看在正常情况下是否正确，还必须非常仔细地检查这个协议能否应付各种异常情况。",
+    "context_quote": {
+      "source": "chapter1.pdf",
+      "exact_text": "看一个计算机网络协议是否正确，不能光看在正常情况下是否正确，还必须非常仔细地检查这个协议能否应付各种异常情况。"
+    }
+  },
+  {
+    "id": "q_004",
+    "question": "符号传输速率（波特率）是如何定义的？单位是什么？",
+    "ground_truth_answer": "符号传输速率（波特率）：定义为每秒钟传送的码元数目，单位为波特，常用符号 B 表示。",
+    "context_quote": {
+      "source": "chapter2.pdf",
+      "exact_text": "符号传输速率（波特率），又称码元速率或传码率。定义为每秒钟传送的码元数目，单位为“波特”，常用符号“B”表示。"
+    }
+  },
+  {
+    "id": "q_005",
+    "question": "不归零制、曼彻斯特编码和差分曼彻斯特编码中，哪些编码具有自同步能力？",
+    "ground_truth_answer": "曼彻斯特编码和差分曼彻斯特编码具有自同步能力；不归零制不能从信号波形本身中提取信号时钟频率，没有自同步能力。",
+    "context_quote": {
+      "source": "chapter2.pdf",
+      "exact_text": "从自同步能力来看，不归零制不能从信号波形本身中提取信号时钟频率（这叫做没有自同步能力），而曼彻斯特编码和差分曼彻斯特编码具有自同步能力。"
+    }
+  },
+  {
+    "id": "q_006",
+    "question": "统计时分复用（STDM）与普通时分复用相比有什么改进？带来了什么好处？",
+    "ground_truth_answer": "统计时分复用（STDM）：STDM 帧不是固定分配时隙，而是按需动态地分配时隙，因此可以提高线路的利用率。",
+    "context_quote": {
+      "source": "chapter2.pdf",
+      "exact_text": "STDM 帧不是固定分配时隙，而是按需动态地分配时隙。因此统计时分复用可以提高线路的利用率。"
+    }
+  },
+  {
+    "id": "q_007",
+    "question": "数据链路层解决透明传输问题的方法是什么？",
+    "ground_truth_answer": "字节填充（byte stuffing）或字符填充（character stuffing）。",
+    "context_quote": {
+      "source": "chapter3-1.pdf",
+      "exact_text": "解决方法:字节填充 (byte stuffing) 或字符填充 (character stuffing)。"
+    }
+  },
+  {
+    "id": "q_008",
+    "question": "在退后N帧协议中，若 ACK1 丢失而发送端收到了 ACK2，是否需要重传帧 1？为什么？",
+    "ground_truth_answer": "不需要。在退后N帧协议中，一个确认不仅确认当前传输的信息帧，而且还进一步证实了对前面的所有信息帧的确认，ACK2 也起到了对帧 1 确认的作用。",
+    "context_quote": {
+      "source": "chapter3-1.pdf",
+      "exact_text": "在退后N帧协议中，一个确认不仅确认当前传输的信息帧，而且还进一步证实了对前面的所有信息帧的确认。"
+    }
+  },
+  {
+    "id": "q_009",
+    "question": "为什么说 PPP 协议已不是纯粹的数据链路层的协议？",
+    "ground_truth_answer": "PPP 协议还包含了物理层和网络层的内容。",
+    "context_quote": {
+      "source": "chapter3-1.pdf",
+      "exact_text": "可见，PPP 协议已不是纯粹的数据链路层的协议，它还包含了物理层和网络层的内容。"
+    }
+  },
+  {
+    "id": "q_010",
+    "question": "P-坚持 CSMA 算法与 1-坚持算法、不坚持算法相比，是一种怎样的算法？",
+    "ground_truth_answer": "P-坚持算法是一种折衷的算法，它试图降低像 1-坚持算法的冲突概率，另一方面又减少像不坚持算法中的介质浪费。",
+    "context_quote": {
+      "source": "Chapter3-2.pdf",
+      "exact_text": "P-坚持算法是一种折衷的算法，它试图降低像1-坚持算法的冲突概率，另一方面又减少像不坚持算法中的介质浪费。"
+    }
+  },
+  {
+    "id": "q_011",
+    "question": "采用 CSMA 协议时，站点已监听到总线上没有信号才发送帧，为什么仍会产生冲突？",
+    "ground_truth_answer": "由于通道的传播有延迟，当总线上两个站点监听到总线上没有信号存在而发送帧时，仍会产生冲突。",
+    "context_quote": {
+      "source": "Chapter3-2.pdf",
+      "exact_text": "由于通道的传播有延迟，当总线上两个站点监听到总线上没有信号存在而发送帧时，仍会产生冲突。"
+    }
+  },
+  {
+    "id": "q_012",
+    "question": "截断二进制指数退避算法中的“截断”指的是什么？",
+    "ground_truth_answer": "当重传次数少于 10 次时，每重传 1 次 k 值加 1，可选择时隙个数增加一倍；达到 k=10 后，k 值不再加 1，即可选择的时隙个数不再增加。",
+    "context_quote": {
+      "source": "Chapter3-2.pdf",
+      "exact_text": "当重传次数少于10次时，每重传1次，k值加1，即可选择时隙个数增加一倍，冲突概率降低一半。达到k=10后， k值不再加1。（即截断）"
+    }
+  },
+  {
+    "id": "q_013",
+    "question": "MAC 地址字段 6 个字节中的前三个字节由谁分配？称为什么？",
+    "ground_truth_answer": "由 IEEE 的注册管理机构 RA 负责向厂家分配，称为组织唯一标识符。",
+    "context_quote": {
+      "source": "chapter3-3.pdf",
+      "exact_text": "IEEE 的注册管理机构 RA 负责向厂家分配地址字段 6 个字节中的前三个字节 (即高位 24 位)，称为组织唯一标识符。"
+    }
+  },
+  {
+    "id": "q_014",
+    "question": "以太网 V2 的 MAC 帧中，当数据字段的长度小于 46 字节时应如何处理？",
+    "ground_truth_answer": "应在数据字段的后面加入整数字节的填充字段，以保证以太网的 MAC 帧长不小于 64 字节。",
+    "context_quote": {
+      "source": "chapter3-3.pdf",
+      "exact_text": "当数据字段的长度小于 46 字节时，应在数据字段的后面加入整数字节的填充字段，以保证以太网的 MAC 帧长不小于 64 字节。"
+    }
+  },
+  {
+    "id": "q_015",
+    "question": "什么是时延带宽积？它反映什么？",
+    "ground_truth_answer": "传播延迟 τ 和数据率 C 相乘的积 τ×C（时延带宽积），它反映了传播延时的位数，是决定网络性能的一个重要的参量。",
+    "context_quote": {
+      "source": "chapter3-3.pdf",
+      "exact_text": "传播延迟τ 和数据率C相乘的积τ × C（时延带宽积）反映了传播延时的位数，是决定网络性能的一个重要的参量。"
+    }
+  },
+  {
+    "id": "q_016",
+    "question": "用集线器把多个以太网段连成更大的以太网后，碰撞域和总的吞吐量有什么变化？",
+    "ground_truth_answer": "碰撞域增大了，但总的吞吐量并未提高。",
+    "context_quote": {
+      "source": "Chapter3-4.pdf",
+      "exact_text": "碰撞域增大了，但总的吞吐量并未提高。"
+    }
+  },
+  {
+    "id": "q_017",
+    "question": "以太网交换机的帧交换表（地址表）是怎样建立起来的？",
+    "ground_truth_answer": "以太网交换机是一种即插即用设备，其内部的帧交换表是通过自学习算法自动地逐渐建立起来的。",
+    "context_quote": {
+      "source": "Chapter3-4.pdf",
+      "exact_text": "以太网交换机是一种即插即用设备，其内部的帧交换表（又称为地址表）是通过自学习算法自动地逐渐建立起来的。"
+    }
+  },
+  {
+    "id": "q_018",
+    "question": "什么是 VLAN 标记（tag）？它的作用是什么？",
+    "ground_truth_answer": "VLAN 标记是虚拟局域网协议允许在以太网的帧格式中插入的一个 4 字节标识符，用来指明该帧属于哪一个虚拟局域网。",
+    "context_quote": {
+      "source": "Chapter3-4.pdf",
+      "exact_text": "虚拟局域网协议允许在以太网的帧格式中插入一个4字节的标识符，称为 VLAN 标记 (tag)，用来指明该帧属于哪一个虚拟局域网。"
+    }
+  },
+  {
+    "id": "q_019",
+    "question": "什么是无线局域网中的隐蔽站问题（hidden station problem）？",
+    "ground_truth_answer": "A 和 C 检测不到彼此的无线信号，都以为 B 是空闲的，因而都向 B 发送数据，结果发生碰撞；这种未能检测出媒体上已存在的信号的问题叫做隐蔽站问题。",
+    "context_quote": {
+      "source": "chapter3-5 .pdf",
+      "exact_text": "这种未能检测出媒体上已存在的信号的问题叫做隐蔽站问题 (hidden station problem)。"
+    }
+  },
+  {
+    "id": "q_020",
+    "question": "802.11 局域网中“虚拟载波监听”的含义是什么？",
+    "ground_truth_answer": "虚拟载波监听是指其他站实际上并没有监听信道，而是由于收到了“源站的通知”才不发送数据。",
+    "context_quote": {
+      "source": "chapter3-5 .pdf",
+      "exact_text": "“虚拟载波监听”是指:其他站实际上并没有监听信道，而是由于其他站收到了“源站的通知”才不发送数据。"
+    }
+  },
+  {
+    "id": "q_021",
+    "question": "扩频通信以什么为代价？换取了什么？",
+    "ground_truth_answer": "以增加信息带宽为代价，换取低发射功率和提高通信的抗干扰能力。",
+    "context_quote": {
+      "source": "chapter3-5 .pdf",
+      "exact_text": "以增加信息带宽为代价换取低发射功率和提高通信的抗干扰能力。"
+    }
+  },
+  {
+    "id": "q_022",
+    "question": "典型的现场总线协议模型采用了 OSI 模型中的哪三层？",
+    "ground_truth_answer": "物理层、数据链路层和应用层。",
+    "context_quote": {
+      "source": "chapter3-6.pdf",
+      "exact_text": "典型的现场总线协议模型采用OSI模型中的三个典型层:物理层、数据链路层和应用层。"
+    }
+  },
+  {
+    "id": "q_023",
+    "question": "CAN 总线中如何确定帧的优先级？",
+    "ground_truth_answer": "通过仲裁域区分优先级，仲裁域数字越小，优先级越高。",
+    "context_quote": {
+      "source": "chapter3-6.pdf",
+      "exact_text": "通过仲裁域区分优先级，仲裁域数字越小，优先级越高。"
+    }
+  },
+  {
+    "id": "q_024",
+    "question": "CAN 总线中“显性”位和“隐性”位同时发送时，总线数值是什么？",
+    "ground_truth_answer": "最后总线数值将为“显性”（逻辑 0），即总线状态为所有结点的“与”关系。",
+    "context_quote": {
+      "source": "chapter3-6.pdf",
+      "exact_text": "“显性”和“隐性”位同时发送时，最后总线数值将为“显性”。即总线状态为所有结点的“与”关系。"
+    }
+  },
+  {
+    "id": "q_025",
+    "question": "为什么说虚电路只是一条逻辑连接？",
+    "ground_truth_answer": "虚电路表示这只是一条逻辑上的连接，分组都沿着这条逻辑连接按照存储转发方式传送，而并不是真正建立了一条物理连接。",
+    "context_quote": {
+      "source": "chapter4-1.pdf",
+      "exact_text": "虚电路表示这只是一条逻辑上的连接，分组都沿着这条逻辑连接按照存储转发方式传送，而并不是真正建立了一条物理连接。"
+    }
+  },
+  {
+    "id": "q_026",
+    "question": "IP 数据报的首部检验和检验哪部分内容？",
+    "ground_truth_answer": "只检验数据报的首部，不检验数据部分（不采用 CRC 检验码，而采用 16 位二进制反码求和的简单计算方法）。",
+    "context_quote": {
+      "source": "chapter4-1.pdf",
+      "exact_text": "首部检验和— 占16 位，只检验数据报的首部，不检验数据部分。这里不采用 CRC 检验码而采用简单的计算方法。"
+    }
+  },
+  {
+    "id": "q_027",
+    "question": "ARP 高速缓存的作用是什么？",
+    "ground_truth_answer": "ARP 高速缓存，它存放最近获得的 IP 地址到 MAC 地址的绑定，以减少 ARP 广播的数量。",
+    "context_quote": {
+      "source": "chapter4-1.pdf",
+      "exact_text": "存放最近获得的 IP 地址到 MAC 地址的绑定，以减少 ARP 广播的数量。"
+    }
+  },
+  {
+    "id": "q_028",
+    "question": "RIP 协议中“距离”的最大值是多少？表示什么含义？",
+    "ground_truth_answer": "“距离”的最大值为 16 时即相当于不可达，可见 RIP 只适用于小型互联网。",
+    "context_quote": {
+      "source": "chapter4_2.pdf",
+      "exact_text": "“距离”的最大值为 16 时即相当于不可达。可见 RIP 只适用于小型互联网。"
+    }
+  },
+  {
+    "id": "q_029",
+    "question": "从 IPv4 向 IPv6 过渡的隧道技术是怎样实现的？",
+    "ground_truth_answer": "隧道技术：在 IPv6 数据报要进入 IPv4 网络时，把 IPv6 数据报封装成为 IPv4 数据报，整个的 IPv6 数据报变成了 IPv4 数据报的数据部分。",
+    "context_quote": {
+      "source": "chapter4_2.pdf",
+      "exact_text": "在 IPv6 数据报要进入 IPv4 网络时，把 IPv6 数据报封装成为 IPv4数据报，整个的 IPv6 数据报变成了 IPv4 数据报的数据部分。"
+    }
+  },
+  {
+    "id": "q_030",
+    "question": "为什么使用 NAT 的专用网内部的主机不能充当服务器？",
+    "ground_truth_answer": "因为通过 NAT 路由器的通信必须由专用网内的主机发起，互联网上的客户无法请求专用网内的服务器提供服务。",
+    "context_quote": {
+      "source": "chapter4_2.pdf",
+      "exact_text": "通过 NAT 路由器的通信必须由专用网内的主机发起。专用网内部的主机不能充当服务器用，因为互联网上的客户无法请求专用网内的服务器提供服务。"
+    }
+  }
+]

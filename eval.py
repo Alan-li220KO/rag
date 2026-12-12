@@ -1,5 +1,7 @@
 import json
 import sys
+import pickle
+import jieba
 from langchain_chroma import Chroma
 from langchain_classic.retrievers import BM25Retriever, EnsembleRetriever
 from langchain_core.documents import Document
@@ -8,6 +10,9 @@ from langchain_ollama import OllamaEmbeddings, OllamaLLM
 from config import DB_DIR, EMBED_MODEL, EVAL_DATASET_PATH
 
 judge_llm = OllamaLLM(model="qwen3.5:9b", temperature=0.1)
+def chinese_preprocess(text):
+        # cut_for_search 模式会把长词再次切分，提高召回率
+        return list(jieba.cut_for_search(text))
 
 
 def llm_judge(chunk_text: str, exact_text: str) -> bool:
@@ -15,8 +20,7 @@ def llm_judge(chunk_text: str, exact_text: str) -> bool:
     纯本地大模型裁判：
     判断检索到的块是否包含标准答案的语义。
     """
-    # 截取前 800 字符送入裁判，防止过长导致本地模型推理极慢
-    chunk_snippet = chunk_text[:800]
+    chunk_snippet = chunk_text[:1200]
     
     prompt = f"""你是一个严格的信息检索评估员。
                 请判断【检索文本】中，是否包含了【标准原文】的核心语义或对应答案。
@@ -39,15 +43,22 @@ def check_hit(retrieved_docs, expected_source, exact_text, top_k=5):
     纯模型判定函数：
     遍历前 top_k 个结果，调用模型判断是否命中。命中则返回排名，否则返回 0。
     """
+    seen_pids = set()
     for rank, doc in enumerate(retrieved_docs[:top_k]):
         # 1. 先看文件名对不对 (这一步是极快的字符串比对，必须保留，防止跨文档串味)
         doc_source = doc.metadata.get("source", "")
         if expected_source not in doc_source:
             continue
         # 打上过程日志，让你知道它没死，只是在干活
+        pid = doc.metadata.get("parent_id")
+        if not pid or pid in seen_pids:
+            continue
+        seen_pids.add(pid)
         print(f"      [🤖 正在呼叫裁判判定 Top-{rank+1}...]", end="", flush=True)    
         # 2. 交给本地大模型判断语义
-        if llm_judge(doc.page_content, exact_text):
+        with open(DB_DIR / "parent_store" / f"{pid}.pkl", "rb") as f:
+            parent_text = pickle.load(f).page_content
+        if llm_judge(parent_text, exact_text):
             return rank + 1  # 命中，返回排名
             
     return 0  # 未命中
@@ -83,12 +94,11 @@ def run_evaluation():
     ]
     hybrid_retriever = EnsembleRetriever(
         retrievers=[
-            BM25Retriever.from_documents(bm25_docs, k=5),
+            BM25Retriever.from_documents(bm25_docs, k=5, preprocess_func=chinese_preprocess),
             vectorstore.as_retriever(search_kwargs={"k": 5}),
         ],
-        weights=[0.5, 0.5],
+        weights=[0.3, 0.7],
     )
-    
     print(f"🚀 开始纯模型裁判测试，共 {total_questions} 道题...")
     print("⚠️ 提示：纯大模型判定速度较慢，请耐心等待...\n")
     

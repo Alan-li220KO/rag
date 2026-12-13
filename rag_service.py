@@ -1,7 +1,4 @@
-"""RAG 服务层：检索器只构建一次，检索与生成拆开，便于前端展示引用来源。
-
-query.py 中的 get_rag_chain() 保持不变，供 eval.py 等脚本继续使用。
-"""
+"""RAG 服务层：检索器只构建一次，检索与生成拆开，便于前端展示引用来源。"""
 from __future__ import annotations
 
 import pickle

@@ -1,0 +1,29 @@
+# === 核心 RAG 框架 (LangChain 生态) ===
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-community>=0.3.0
+langchain-classic>=0.2.0
+langchain-ollama>=0.2.0
+langchain-chroma>=0.1.4
+
+# === 本地向量库 ===
+chromadb>=0.5.0
+
+# === 混合检索与分词 ===
+rank_bm25>=0.2.2
+jieba>=0.42.1
+
+# === 文档解析与清洗 ===
+# 注意：MinerU 的安装较为特殊，建议按照官方文档安装完整包
+mineru>=4.0.0
+
+# === Web 服务 (app.py) ===
+fastapi>=0.110.0
+uvicorn>=0.29.0
+
+# === 图像处理 (用于前端或清洗时的尺寸/哈希过滤) ===
+Pillow>=10.0.0
+
+# === 其他依赖 ===
+pydantic>=2.0.0
+requests>=2.31.0

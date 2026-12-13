@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>本地知识库</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='6' width='26' height='20' rx='3' fill='%231E5AA8'/%3E%3Crect x='3' y='6' width='8' height='20' rx='3' fill='%2317212B'/%3E%3C/svg%3E">
+  <!-- KaTeX 公式渲染：优先用本地 static/vendor/katex（运行 python tools/fetch_katex.py 下载），没有则走 CDN -->
+  <link rel="stylesheet" href="/static/vendor/katex/katex.min.css"
+        onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css'">
+  <script src="/static/vendor/katex/katex.min.js"
+          onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js';document.head.appendChild(s);"></script>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <h1>本地知识库</h1>
+    </div>
+    <div class="status" id="status" role="status" aria-live="polite">
+      <span class="status-dot"></span><span class="status-text">正在连接…</span>
+    </div>
+  </header>
+
+  <main class="thread" id="thread">
+    <section class="empty" id="empty">
+      <h2>向知识库提问</h2>
+      <p>回答基于已导入的资料生成，每条回答下方都能查看引用的原文段落。</p>
+      <div class="suggest" id="suggest" aria-label="示例问题"></div>
+    </section>
+  </main>
+
+  <footer class="composer-wrap">
+    <form class="composer" id="composer">
+      <label for="input" class="sr-only">输入问题</label>
+      <textarea id="input" rows="1" placeholder="输入问题，Enter 发送，Shift + Enter 换行" autocomplete="off"></textarea>
+      <button type="submit" id="send" class="send">发送</button>
+    </form>
+    <p class="hint">回答由本地模型生成，可能有误，请对照引用原文核实。</p>
+  </footer>
+
+  <template id="tpl-answer">
+    <article class="msg answer">
+      <div class="md"></div>
+      <div class="sources" hidden>
+        <button type="button" class="sources-toggle" aria-expanded="false"></button>
+        <ol class="sources-list" hidden></ol>
+      </div>
+      <div class="actions" hidden>
+        <button type="button" class="act" data-act="copy">复制</button>
+        <button type="button" class="act" data-act="regen">重新生成</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="/static/markdown.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
